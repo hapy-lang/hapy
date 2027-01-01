@@ -44,8 +44,9 @@ def parse(input: TokenStream):
         "*": 20,
         "/": 20,
         "//": 20,
-        "**": 20,
         "%": 20,
+        # binds tighter than unary minus, so -2 ** 2 is -(2 ** 2)
+        "**": 25,
         operator_words[input.settings["lang"]]["times"]: 20,
         operator_words[input.settings["lang"]]["dividedby"]: 20,
         # because self.name is one of the strongest bonds
@@ -401,6 +402,16 @@ def parse(input: TokenStream):
             "value": input.next()["value"] == keywords[input.settings["lang"]]["True"],
         }
 
+    def parse_unary(operator, prec):
+        """parse a prefix operator; its operand takes in every operator that
+        binds tighter than prec"""
+        input.next()
+        return {
+            "type": "unary",
+            "operator": operator,
+            "operand": maybe_binary(parse_atom(), prec),
+        }
+
     def maybe_call(expr):
         """apply any chain of postfix call/index operators, e.g.
         f()[0](x)[1] - keeps applying while one still follows"""
@@ -425,6 +436,13 @@ def parse(input: TokenStream):
                 if block_kw("get"):
                     return parse_prog()
                 return parse_dict()
+            if is_op("-"):
+                return parse_unary("-", PRECEDENCE["*"])
+            # 'not' binds looser than comparisons but tighter than 'and'
+            if is_op(operator_words[input.settings["lang"]]["not"]):
+                return parse_unary(
+                    "not",
+                    PRECEDENCE[operator_words[input.settings["lang"]]["and"]])
             # Python already has a 'dict' function,
             #  no need for us to reimplement the functionality.
 

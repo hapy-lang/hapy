@@ -79,6 +79,7 @@ def make_py(token, local: bool = False):
             "var": py_var,
             "module": py_var,
             "binary": py_binary,
+            "unary": py_unary,
             "membership": py_binary,
             "assign": py_assign,
             "access": py_access,
@@ -180,6 +181,11 @@ def make_py(token, local: bool = False):
                 "s1": s1,
                 "s2": s2
             }) + brackets[1]
+
+    def py_unary(tok):
+        """return a negative value or a 'not' expression"""
+        space = " " if tok["operator"] == "not" else ""
+        return "(" + tok["operator"] + space + pythonise(tok["operand"]) + ")"
 
     def py_assign(tok):
         """return an assign function"""

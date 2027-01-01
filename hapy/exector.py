@@ -42,7 +42,9 @@ def run(code: str, return_output: bool=False, cloud=False):
             # sys.modules[module_name] = my_module
             exec(code, my_module.__dict__)
         else:
-            exec(code)
+            # use one namespace for globals and locals so top-level defs
+            # (e.g. recursive functions) can see each other
+            exec(code, {"sys": sys, "__name__": "__main__"})
     except Exception as e:
         err = e
         traceback.print_exc()

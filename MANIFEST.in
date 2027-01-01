@@ -5,3 +5,4 @@ include hapy/modules/*.hapy
 include hapy/*.hapy
 include hapy/examples/*.hapy
 include VERSION.txt
+include requirements.txt

@@ -109,7 +109,7 @@ def get(module_name: str, is_local: bool = False) -> str:
 
     if module_name in hapy_modules.keys():
         module = hapy_modules.get(module_name)
-        with open(module["path"], "r") as file:
+        with open(module["path"], "r", encoding="utf-8") as file:
             code = file.read()
 
             # format for import_result => (status: bool, type: [1,2,3,4],
@@ -127,7 +127,7 @@ def get(module_name: str, is_local: bool = False) -> str:
             # with a raw FileNotFoundError.
             import_result = (False, 4, None)
         else:
-            with open(module_filepath, "r") as file:
+            with open(module_filepath, "r", encoding="utf-8") as file:
                 code = file.read()
                 # nonlocal transpile
                 # now we have to transpile this code to python!
@@ -138,7 +138,7 @@ def get(module_name: str, is_local: bool = False) -> str:
         # if the module name starts with this, its a python module
         # just remove the py_ and import normally, else it's an error!
 
-        import_result = (True, 3, module_name.lstrip("py_"))
+        import_result = (True, 3, module_name[len("py_"):])
     else:
         import_result = (False, 4, None)
 

@@ -1,0 +1,13 @@
+#! lang=hausa
+# Hausa: sum the numbers in a list and print how many there are
+ayyana jimla(jeri) {
+    t = 0;
+    ma (n cikin jeri) {
+        t = t hada n;
+    };
+    dawo t;
+};
+
+lamba = [1, 2, 3, 4];
+nuna(jimla(lamba));
+nuna(kirga(lamba));
