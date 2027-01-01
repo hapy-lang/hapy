@@ -80,7 +80,13 @@ class TokenStream(InputStream):
     def read_op(self):
         """ read operator """
 
-        op = self.read_while(self.is_op_char)
+        # '-' is always a token of its own: no longer operator contains it,
+        # and this lets a negative number follow another operator without a
+        # space, e.g. 'x=-5' or '3*-2'
+        if self.input.peek() == "-":
+            return self.input.next()
+
+        op = self.read_while(lambda ch: self.is_op_char(ch) and ch != "-")
 
         if op in self.operators:
             return op

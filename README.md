@@ -65,6 +65,10 @@ Python output after running `hapy example.hapy --save`
     >>> "Let's Goooooo"
 ```
 
+## Block playground
+
+At [hapy.world/playground](https://hapy.world/playground/) you can snap Hausa blocks together, like in Scratch, and see the Hapy code they make. It lives in the [hapy-website](https://github.com/hapy-lang/hapy-website) repository.
+
 ## Contributing
 
 OH MY GOSH 😂😭, WE'RE SO DESPERATE FOR CONTRIBUTIONS THAT WE'RE LITERALLY BEGGING FOR PULL REQUESTS 🙏🏼💻! WE'RE SERIOUSLY ABOUT TO START CRYING OVER HERE. PLEASE, PLEASE, PLEASE SEND A PR AND MAKE OUR DAY. WE'LL LOVE YOU FOREVER AND EVER ❤️🤗.

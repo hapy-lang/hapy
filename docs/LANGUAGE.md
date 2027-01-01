@@ -67,12 +67,15 @@ Word-form operators (translated, and each wired to a Python equivalent by
 | `da`       | `and`                  | `and`       |
 | `ko`       | `or`                   | `or`        |
 | `shine`    | `is`                   | `=` (assignment, see below) |
-| `ba`       | `not`                  | `!=`        |
+| `ba`       | `not`                  | `not` before a value (`ba x`), `!=` between two (`x ba y`) |
 | `cikin`    | `in`                   | `in`        |
 | `hada`     | `plus`                 | `+`         |
 | `chire`    | `minus`                | `-`         |
 | `times`    | `times`                | `*`         |
 | `raba`     | `dividedby`            | `/`         |
+
+`-` also works as a prefix (`-5`, `x = -y`). Both prefixes follow Python's
+precedence, as does `**`, which binds tighter than `*` and unary `-`.
 
 > `of`, `not in`, `is equal`, and `is not equal` exist in the translation
 > tables but aren't usable operators today. It's not just a missing dict

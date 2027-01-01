@@ -5,14 +5,9 @@ from click_default_group import DefaultGroup
 from hapy.exector import run2
 from hapy.transpiler import transpile
 from hapy.importer import all_local_modules, hapy_modules
-from pkg_resources import get_distribution
-from hapy import __version__ as expected_version
+from hapy import __version__ as VERSION
 from code import InteractiveConsole
 import sys
-
-installed_version = get_distribution("hapy").version
-
-VERSION = expected_version or installed_version or "N/A"
 
 
 _STRING_LITERAL_RE = re.compile(r'"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'')
@@ -110,7 +105,7 @@ def run(filename, compile_only, save):
     # not whatever directory the CLI happened to be invoked from.
     os.chdir(file_dir)
     try:
-        with open(base_filename, "r") as file:
+        with open(base_filename, "r", encoding="utf-8") as file:
             hapy_code = file.read()
             compiled_python = transpile(hapy_code)
 
@@ -119,7 +114,7 @@ def run(filename, compile_only, save):
             new_filename = base_filename[:-len(".hapy")] + ".ha.py"
             click.secho("\n" + "[i]: Saved file as %s" % new_filename + "\n",
                         fg="green")
-            with open(new_filename, "w") as py_file:
+            with open(new_filename, "w", encoding="utf-8") as py_file:
                 py_file.write(compiled_python)
 
         if compile_only:

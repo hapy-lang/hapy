@@ -48,6 +48,10 @@ class TestImporter(unittest.TestCase):
     def test_get_python_module(self):
         self.assertEqual(importer.get("py_os"), (True, 3, "os"))
 
+    def test_python_prefix_is_stripped_exactly(self):
+        """regression test: lstrip("py_") turned py_pygame into game"""
+        self.assertEqual(importer.get("py_pygame"), (True, 3, "pygame"))
+
     def test_get_unknown(self):
         self.assertEqual(importer.get("zzz"), (False, 4, None))
 

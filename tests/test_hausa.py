@@ -72,6 +72,13 @@ class TestHausaOperators(unittest.TestCase):
         code = "nuna(1 da 0);\nnuna(0 ko 2);"
         self.assertEqual(hausa(code), ("", "0\n2\n"))
 
+    def test_unary_not(self):
+        self.assertEqual(hausa("nuna(ba Karya);"), ("", "True\n"))
+        self.assertEqual(hausa("x = 1;\nin (ba x) { nuna(1); } imbahakaba { nuna(2); };"), ("", "2\n"))
+
+    def test_binary_ba_is_still_not_equal(self):
+        self.assertEqual(hausa("nuna(1 ba 2);"), ("", "True\n"))
+
     def test_membership(self):
         self.assertEqual(hausa("nuna(2 cikin [1,2]);"), ("", "True\n"))
 
@@ -93,10 +100,6 @@ class TestKnownGaps(unittest.TestCase):
     """Language features that don't parse yet. Each is expected to fail;
     when one is implemented, unittest reports 'unexpected success' so the
     marker can be removed."""
-
-    @unittest.expectedFailure
-    def test_unary_not_before_bool(self):
-        self.assertEqual(hausa("nuna(ba Karya);"), ("", "True\n"))
 
     @unittest.expectedFailure
     def test_none_literal(self):
