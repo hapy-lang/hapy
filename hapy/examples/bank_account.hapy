@@ -1,0 +1,25 @@
+#! lang=eng
+class Account {
+    has owner;
+    has balance = 0;
+
+    def __startwith__() {};
+
+    def deposit(amount) {
+        self.balance = self.balance + amount;
+        return self.balance;
+    };
+
+    def withdraw(amount) {
+        if (amount > self.balance) {
+            return "insufficient funds";
+        };
+        self.balance = self.balance - amount;
+        return self.balance;
+    };
+};
+
+acc = Account("Ada", 100);
+print(acc.deposit(50));
+print(acc.withdraw(500));
+print(acc.withdraw(30));
